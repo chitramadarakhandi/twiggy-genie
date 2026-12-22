@@ -6,6 +6,7 @@ import { db } from "./db.js";
 import { seedDemoUsers } from "./domain/auth.js";
 import { startSimulator } from "./domain/orders.js";
 import { apiRouter } from "./api/routes.js";
+import { chatRouter } from "./api/chat.js";
 import { errorHandler } from "./api/http.js";
 import { mcpHandler, mcpMethodNotAllowed } from "./mcp/server.js";
 
@@ -35,6 +36,7 @@ export function createApp() {
   app.get("/mcp", mcpMethodNotAllowed);
   app.delete("/mcp", mcpMethodNotAllowed);
   app.use("/api", apiRouter());
+  app.use("/api", chatRouter());
   app.use("/api", (_req, res) => res.status(404).json({ error: { code: "NOT_FOUND", message: "Unknown endpoint." } }));
   app.use(express.static(resolve(here, "..", "public")));
   app.use(errorHandler);

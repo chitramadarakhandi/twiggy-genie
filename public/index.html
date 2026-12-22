@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<meta name="description" content="Order food by chatting. Twiggy Genie uses the same MCP tools any AI assistant can use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Cpath d='M20 44c0-14 10-22 26-22-1 16-9 26-26 22z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="auth" class="auth hidden">
+  <div class="auth-card">
+    <div class="brand"><span class="logo">T</span><span>Twiggy <b>Genie</b></span></div>
+    <p class="tag">Tell Genie what you're craving. It checks your diet and allergies in code, shows a cart preview, and orders only after you say yes.</p>
+    <div class="tabs small" role="tablist"><button class="on" data-auth="login">Log in</button><button data-auth="signup">Sign up</button></div>
+    <form id="authForm" autocomplete="on">
+      <div class="signup-only"><label>Name<input name="name" autocomplete="name" placeholder="Asha"></label></div>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></label>
+      <div class="signup-only">
+        <div class="row2">
+          <label>City<select name="city"></select></label>
+          <label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="nonveg">Non-veg</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option></select></label>
+        </div>
+        <label>Allergens <small>(comma separated: peanut, dairy, gluten, soy, tree nut, egg, shellfish)</small><input name="allergens" placeholder="peanut, dairy"></label>
+        <div class="row2">
+          <label>Default budget (₹)<input name="budget" type="number" min="50" value="500"></label>
+          <label>Delivery address<input name="address" placeholder="12, MG Road"></label>
+        </div>
+      </div>
+      <div id="authErr" class="err" role="alert"></div>
+      <button class="btn primary wide" type="submit" id="authSubmit">Log in</button>
+    </form>
+    <div class="demo"><span>Just looking?</span>
+      <button class="btn ghost" id="demoVeg">Demo: veg, peanut allergy (Bengaluru)</button>
+      <button class="btn ghost" id="demoNon">Demo: non-veg (Mumbai)</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="top">
+    <div class="brand"><span class="logo">T</span><span>Twiggy <b>Genie</b></span></div>
+    <div class="top-r"><span id="modePill" class="pill" title="How Genie decides"></span><span id="who" class="who"></span><button class="btn ghost sm" id="logout">Log out</button></div>
+  </header>
+  <main class="grid">
+    <section class="chat card" aria-label="Chat with Genie">
+      <div id="msgs" class="msgs" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <form id="chatForm" class="composer">
+        <button type="button" id="mic" class="icon" title="Speak (voice ordering)" aria-label="Speak">🎤</button>
+        <input id="input" placeholder="Try: spicy under ₹300 that arrives in 30 minutes" autocomplete="off" maxlength="500" aria-label="Message">
+        <button class="btn primary" id="send" type="submit">Send</button>
+      </form>
+      <div class="composer-foot">
+        <label class="chk"><input type="checkbox" id="speak"> Read replies aloud</label>
+        <label class="chk">Voice <select id="voiceLang"><option value="en-IN">English</option><option value="hi-IN">हिन्दी / Hinglish</option></select></label>
+        <button class="linklike" id="resetChat" type="button">New chat</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="on" data-tab="cart">Cart</button><button data-tab="order">Order</button><button data-tab="profile">Profile</button><button data-tab="mcp">MCP</button>
+        </div>
+        <div id="tab-cart" class="tabpane"></div>
+        <div id="tab-order" class="tabpane hidden"></div>
+        <div id="tab-profile" class="tabpane hidden"></div>
+        <div id="tab-mcp" class="tabpane hidden"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

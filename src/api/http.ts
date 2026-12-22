@@ -28,10 +28,10 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
 }
 
 /** Tiny fixed-window rate limiter (per IP + bucket). Enough to blunt brute force; swap for Redis when scaling out. */
-export function rateLimit(bucket: string, max: number, windowMs = 60_000) {
+export function rateLimit(bucket: string, max: number, windowMs = 60_000, keyFn?: (req: Request) => string) {
   const hits = new Map<string, { n: number; reset: number }>();
   return (req: Request, res: Response, next: NextFunction) => {
-    const key = `${bucket}:${req.ip}`;
+    const key = `${bucket}:${keyFn ? keyFn(req) : req.ip}`;
     const now = Date.now();
     const e = hits.get(key);
     if (!e || e.reset < now) hits.set(key, { n: 1, reset: now + windowMs });

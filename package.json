@@ -7,7 +7,8 @@
     "start": "node --disable-warning=ExperimentalWarning --import tsx src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=ExperimentalWarning --import tsx --test tests/*.test.ts",
-    "eval": "node --disable-warning=ExperimentalWarning --import tsx evals/run.ts"
+    "eval": "node --disable-warning=ExperimentalWarning --import tsx evals/run.ts",
+    "chat": "node --disable-warning=ExperimentalWarning --import tsx scripts/chat.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

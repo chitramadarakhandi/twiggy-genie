@@ -172,6 +172,7 @@ export function startSimulator() {
     try {
       const rows = db().prepare("SELECT * FROM orders WHERE status NOT IN ('DELIVERED','CANCELLED')").all();
       for (const r of rows) syncOrder(r);
+      db().prepare("DELETE FROM tokens WHERE expires_at < ?").run(Date.now());
     } catch (e) { console.error("simulator tick failed", e); }
   }, 1000);
   ticker.unref();
