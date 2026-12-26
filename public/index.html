@@ -48,6 +48,7 @@
     <section class="chat card" aria-label="Chat with Genie">
       <div id="msgs" class="msgs" aria-live="polite"></div>
       <div id="chips" class="chips"></div>
+      <div id="voiceBar" class="voicebar hidden" role="status" aria-live="polite"><span class="orb"></span><span id="vtext">Listening…</span><button type="button" id="vstop" class="btn sm">End</button></div>
       <form id="chatForm" class="composer">
         <button type="button" id="mic" class="icon" title="Speak (voice ordering)" aria-label="Speak">🎤</button>
         <input id="input" placeholder="Try: spicy under ₹300 that arrives in 30 minutes" autocomplete="off" maxlength="500" aria-label="Message">
@@ -56,6 +57,7 @@
       <div class="composer-foot">
         <label class="chk"><input type="checkbox" id="speak"> Read replies aloud</label>
         <label class="chk">Voice <select id="voiceLang"><option value="en-IN">English</option><option value="hi-IN">हिन्दी / Hinglish</option></select></label>
+        <button class="btn sm" id="voiceBtn" type="button">🎧 Voice mode</button>
         <button class="linklike" id="resetChat" type="button">New chat</button>
       </div>
     </section>

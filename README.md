@@ -60,7 +60,7 @@ Needs a long-running Node process (SSE, simulator), so use a container host rath
 | G1 streaming + tool-call trace | Done |
 | G2 preference memory | Done ("my usual", restaurants you ordered from rank first) |
 | G3 live tracking pushed into chat | Done (SSE) |
-| Bonus: voice in/out | Done in the browser (Web Speech API, Chrome best). Hinglish: yes/no, quantities and common phrases in the planner; the LLM handles the rest |
+| Bonus: voice in/out | Done in the browser (Web Speech API, Chrome/Edge). **Voice mode** is a hands-free loop: listen, ask Genie, read the answer (including the cart preview) aloud, listen again; say "stop" or "bas" to end. A spoken "yes" is plain text, so it goes through the same agent gate and server checks. Hinglish: yes/no, quantities and common phrases in the planner; the LLM handles the rest |
 | Bonus: time-of-day + weather suggestions | Done (Open-Meteo, no key; silently skipped if unreachable) |
 | Bonus: group orders | Done: host creates a share link (web app → Group tab), friends add dishes without an account (checked against their diet/allergens **and** the host's), host pulls everything into the cart and confirms as usual. Endpoints under `/api/groups` |
 | LLM mode run against a real provider | **Not run in the build environment** (no key/network). Code path is written; run `npm run eval -- --mode llm` with your key and record the numbers |

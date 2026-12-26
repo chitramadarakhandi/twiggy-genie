@@ -98,3 +98,12 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;pa
   .m{max-width:94%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.voicebar{display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px}
+.voicebar #vtext{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voicebar.hidden{display:none}
+.orb{width:14px;height:14px;border-radius:50%;background:var(--muted,#999)}
+.voicebar.listen .orb{background:#e5484d;animation:pulse 1.2s infinite}
+.voicebar.think .orb{background:#f5a524;animation:pulse .7s infinite}
+.voicebar.speak .orb{background:#30a46c;animation:pulse 1s infinite}
+#voiceBtn.on{background:var(--brand);color:#fff}

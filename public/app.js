@@ -86,7 +86,7 @@ $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v =
 $("#resetChat").onclick = async () => { await api("/chat/reset", { method: "POST" }).catch(() => {}); await loadHistory(); };
 
 async function send(text) {
-  if (busy) return;
+  if (busy) return "";
   busy = true; $("#input").value = ""; $("#send").disabled = true;
   addMsg("user", esc(text));
   const bot = addMsg("bot", '<span class="typing"><i></i><i></i><i></i></span>');
@@ -111,7 +111,7 @@ async function send(text) {
           case "tool_call": { const el = document.createElement("div"); el.className = "tool"; el.innerHTML = `<details><summary><span class="n">${esc(ev.name)}</span> <span>${esc(JSON.stringify(ev.args)).slice(0, 110)}</span><span class="r">…</span></summary><pre>${esc(JSON.stringify(ev.args, null, 2))}</pre></details>`; ensureTrace().appendChild(el); toolEls[ev.id] = el; break; }
           case "tool_result": { const el = toolEls[ev.id]; if (el) { el.querySelector(".r").textContent = (ev.ok ? "✓ " : ev.blocked_by === "agent_gate" ? "⛔ blocked by agent gate: " : "⛔ blocked by server guardrail: ") + ev.summary; if (!ev.ok) el.classList.add("fail"); } break; }
           case "cart": renderCart(ev.cart); break;
-          case "preview": ensure(); bot.appendChild(previewCard(ev.preview)); break;
+          case "preview": ensure(); bot.appendChild(previewCard(ev.preview));  if (ev.preview.requires_explicit_override) spoken += " This needs a second confirmation."; break;
           case "order": renderOrder(ev.order); if (ev.order.status === "PLACED") { selectTab("order"); startTracking(ev.order.order_id); } break;
           case "notice": addMsg("sys", esc(ev.text)); break;
         }
@@ -119,9 +119,10 @@ async function send(text) {
       }
     }
     if (!textEl) { ensure(); textEl.textContent = "…"; }
-    if ($("#speak").checked && spoken) speak(spoken);
-  } catch (e) { bot.innerHTML = esc("Sorry, " + e.message); }
-  busy = false; $("#send").disabled = false; $("#input").focus(); loadChips();
+    if ($("#speak").checked && spoken && !voiceMode) speak(spoken);
+  } catch (e) { bot.innerHTML = esc("Sorry, " + e.message); spoken = "Sorry, something went wrong."; }
+  busy = false; $("#send").disabled = false; if (!voiceMode) $("#input").focus(); loadChips();
+  return spoken;
 }
 
 function previewCard(p) {
@@ -179,7 +180,7 @@ async function startTracking(orderId) {
         if (o.status !== last) {
           last = o.status;
           const label = { ACCEPTED: "✅ The restaurant accepted your order", PREPARING: "👩‍🍳 Your food is being prepared", OUT_FOR_DELIVERY: "🛵 Out for delivery", DELIVERED: "🎉 Delivered. Enjoy!", CANCELLED: "❌ Order cancelled" }[o.status];
-          if (label) { addMsg("sys", `${esc(o.order_id)}: ${label}`); if ($("#speak").checked) speak(label.replace(/^\S+\s/, "")); }
+          if (label) { addMsg("sys", `${esc(o.order_id)}: ${label}`); if ($("#speak").checked || voiceMode) speak(label.replace(/^\S+\s/, "")); }
         }
       }
     }
@@ -265,11 +266,57 @@ $("#mic").onclick = () => {
   rec.onerror = () => { $("#mic").classList.remove("rec"); rec = null; };
   rec.start();
 };
+const clean = (t) => t.replace(/₹/g, " rupees ").replace(/[*_`#•>]/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 500);
 function speak(t) {
-  if (!window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(t.replace(/[*•₹]/g, (c) => (c === "₹" ? " rupees " : " ")).slice(0, 400));
-  u.lang = $("#voiceLang").value; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  return new Promise((res) => {
+    if (!window.speechSynthesis || !t) return res();
+    const u = new SpeechSynthesisUtterance(clean(t)); u.lang = $("#voiceLang").value;
+    const v = speechSynthesis.getVoices().find((x) => x.lang === u.lang) || speechSynthesis.getVoices().find((x) => x.lang.startsWith(u.lang.slice(0, 2)));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
 }
+
+// Voice mode: hands-free conversation. listen -> send to Genie -> read the answer aloud -> listen again.
+// Safety is unchanged: a spoken "yes" is just text, so it goes through the same agent gate and server checks.
+let voiceMode = false, vrec = null;
+const vstate = (t, cls = "") => { const el = $("#voiceBar"); el.className = "voicebar " + cls; $("#vtext").textContent = t; };
+function listenOnce() {
+  return new Promise((res) => {
+    let final = "", done = false; const fin = (v) => { if (!done) { done = true; vrec = null; res(v); } };
+    const r = (vrec = new SR()); r.lang = $("#voiceLang").value; r.interimResults = true; r.continuous = false;
+    r.onresult = (e) => { final = [...e.results].map((x) => x[0].transcript).join(" "); $("#input").value = final; vstate("Listening: " + final, "listen"); };
+    r.onerror = (e) => fin(e.error === "not-allowed" || e.error === "service-not-allowed" ? null : "");
+    r.onend = () => fin(final.trim());
+    try { r.start(); } catch { fin(""); }
+  });
+}
+async function voiceLoop() {
+  let silent = 0;
+  while (voiceMode) {
+    vstate("Listening… say what you'd like to eat", "listen");
+    const heard = await listenOnce();
+    if (!voiceMode) break;
+    if (heard === null) { addMsg("sys", "Microphone permission is blocked. Allow it in the browser and try again."); break; }
+    if (!heard) { if (++silent >= 3) { await speak("I didn't hear anything, so I'm pausing voice mode."); break; } continue; }
+    silent = 0;
+    if (/^(stop|exit|quit|bye|goodbye|bas|band karo|ruko)\b/i.test(heard)) { await speak("Okay, voice mode off."); break; }
+    vstate("Thinking…", "think"); $("#input").value = "";
+    const reply = await send(heard);
+    if (!voiceMode) break;
+    vstate("Speaking…", "speak"); await speak(reply);
+  }
+  stopVoiceMode();
+}
+function stopVoiceMode() { voiceMode = false; try { vrec?.abort(); } catch {} speechSynthesis?.cancel(); $("#voiceBar").classList.add("hidden"); $("#voiceBtn").classList.remove("on"); $("#voiceBtn").textContent = "🎧 Voice mode"; }
+$("#voiceBtn").onclick = () => {
+  if (voiceMode) return stopVoiceMode();
+  if (!SR || !window.speechSynthesis) return addMsg("sys", "Voice conversation needs Chrome or Edge (speech recognition + speech synthesis).");
+  voiceMode = true; $("#voiceBar").classList.remove("hidden"); $("#voiceBtn").classList.add("on"); $("#voiceBtn").textContent = "⏹ End voice mode";
+  speechSynthesis.getVoices(); speak("Hi, I'm Genie. Tell me what you'd like to eat.").then(() => voiceMode && voiceLoop());
+};
+$("#vstop").onclick = stopVoiceMode;
 
 // ------------------------------------------------------------------ boot
 (async () => {
