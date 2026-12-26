@@ -36,10 +36,13 @@ npx @modelcontextprotocol/inspector      # Transport: Streamable HTTP, URL: $URL
 ```
 - Personal token for Claude Desktop / Cursor: log in to the web app, open the **MCP** tab, press *Generate* and copy the ready-made config.
   Cursor: `{"mcpServers":{"twiggy":{"url":"$URL/mcp","headers":{"Authorization":"Bearer <token>"}}}}`
-  Claude Desktop: `npx -y mcp-remote $URL/mcp --header "Authorization:Bearer <token>"`
+  Claude Desktop (`mcp-remote`; the token goes in an env var so the space in "Bearer x" survives on Windows): `"args":["-y","mcp-remote","$URL/mcp","--header","Authorization:${AUTH_HEADER}"],"env":{"AUTH_HEADER":"Bearer <token>"}`
 
 ### MCP tools (names fixed by the brief)
 `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order` (returns a confirmation id), `place_order` (requires it), `track_order`, `cancel_order`. All have typed input **and output** schemas.
+
+## Live link
+https://twiggy-genie-kpqq.onrender.com (health: `/healthz`, MCP: `/mcp`, token: `POST /api/eval/token`). Free tier sleeps after 15 min idle; the first request can take ~40 s.
 
 ## Deploy (live link)
 Needs a long-running Node process (SSE, simulator), so use a container host rather than serverless. Render: push the repo, *New → Blueprint*, it reads `render.yaml`. Set `LLM_API_KEY` (free key from Groq or Google AI Studio) for the LLM brain, or leave it empty for the planner. Also keep it awake until 31 Jan (free hosts sleep): point a free uptime monitor at `/healthz`. SQLite lives on the container disk, so accounts reset on redeploy; the catalogue re-seeds itself and the two demo users are recreated on boot.

@@ -243,7 +243,7 @@ function renderMcp() {
     <pre class="code" id="snips">Generate a token to see ready-to-paste configs.</pre>`;
   $("#genTok").onclick = async () => {
     const r = await api("/me/mcp-token", { method: "POST" }); $("#tokOut").value = r.token;
-    $("#snips").textContent = `# MCP Inspector\nnpx @modelcontextprotocol/inspector   # Transport: Streamable HTTP, URL: ${url}, header Authorization: Bearer ${r.token}\n\n# Cursor  (~/.cursor/mcp.json)\n{"mcpServers":{"twiggy":{"url":"${url}","headers":{"Authorization":"Bearer ${r.token}"}}}}\n\n# Claude Desktop  (claude_desktop_config.json)\n{"mcpServers":{"twiggy":{"command":"npx","args":["-y","mcp-remote","${url}","--header","Authorization:Bearer ${r.token}"]}}}`;
+    $("#snips").textContent = `# MCP Inspector\nnpx @modelcontextprotocol/inspector   # Transport: Streamable HTTP, URL: ${url}, header Authorization: Bearer ${r.token}\n\n# Cursor  (~/.cursor/mcp.json)\n{"mcpServers":{"twiggy":{"url":"${url}","headers":{"Authorization":"Bearer ${r.token}"}}}}\n\n# Claude Desktop  (claude_desktop_config.json)\n{"mcpServers":{"twiggy":{"command":"npx","args":["-y","mcp-remote","${url}","--header","Authorization:\${AUTH_HEADER}"],"env":{"AUTH_HEADER":"Bearer ${r.token}"}}}}`;
   };
 }
 
