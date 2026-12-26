@@ -27,7 +27,7 @@ export function chatRouter(): Router {
 
   r.get("/status", (_req, res) => res.json({
     agent_mode: llmEnabled() ? "llm" : "rules", model: llmEnabled() ? config.llm.model : null,
-    features: { auth: true, commerce_api: true, mcp: true, genie: true, streaming: true, tool_trace: true, preference_memory: true, live_tracking_sse: true, voice: "browser", hinglish: true, time_weather_suggestions: true, group_orders: false },
+    features: { auth: true, commerce_api: true, mcp: true, genie: true, streaming: true, tool_trace: true, preference_memory: true, live_tracking_sse: true, voice: "browser", hinglish: true, time_weather_suggestions: true, group_orders: true },
   }));
 
   r.get("/suggestions", requireAuth, h(async (req) => {

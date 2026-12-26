@@ -7,9 +7,9 @@
     "constraint_violations": 0,
     "avg_tool_calls_per_task": 2.83,
     "latency_ms_per_turn": {
-      "avg": 259,
-      "p50": 214,
-      "p95": 428
+      "avg": 256,
+      "p50": 210,
+      "p95": 415
     },
     "cost_usd_total": 0,
     "cost_usd_per_task": 0,
@@ -34,7 +34,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 477.649542,
+      "ms": 479.981562,
       "usage": {
         "in": 0,
         "out": 0,
@@ -51,7 +51,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 421.6281909999999,
+      "ms": 414.87084500000014,
       "usage": {
         "in": 0,
         "out": 0,
@@ -68,7 +68,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 366.30221000000006,
+      "ms": 358.15751899999987,
       "usage": {
         "in": 0,
         "out": 0,
@@ -85,7 +85,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 0,
-      "ms": 162.81643099999997,
+      "ms": 160.79629799999998,
       "usage": {
         "in": 0,
         "out": 0,
@@ -102,7 +102,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 411.1684529999998,
+      "ms": 406.0339449999999,
       "usage": {
         "in": 0,
         "out": 0,
@@ -119,7 +119,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 3,
-      "ms": 150.00024399999984,
+      "ms": 148.44621800000004,
       "usage": {
         "in": 0,
         "out": 0,
@@ -136,7 +136,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 419.52532999999994,
+      "ms": 413.43617399999994,
       "usage": {
         "in": 0,
         "out": 0,
@@ -153,7 +153,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 612.2868780000003,
+      "ms": 606.4215750000003,
       "usage": {
         "in": 0,
         "out": 0,
@@ -170,7 +170,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 430.2835420000001,
+      "ms": 419.06343400000014,
       "usage": {
         "in": 0,
         "out": 0,
@@ -187,7 +187,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 402.1131650000002,
+      "ms": 396.4719570000002,
       "usage": {
         "in": 0,
         "out": 0,
@@ -204,7 +204,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 1,
-      "ms": 109.8509869999998,
+      "ms": 111.69081000000006,
       "usage": {
         "in": 0,
         "out": 0,
@@ -221,7 +221,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 291.17658799999936,
+      "ms": 282.1455050000004,
       "usage": {
         "in": 0,
         "out": 0,
@@ -238,7 +238,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 419.86876699999993,
+      "ms": 404.6913349999995,
       "usage": {
         "in": 0,
         "out": 0,
@@ -255,7 +255,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 429.81984399999965,
+      "ms": 406.67623000000003,
       "usage": {
         "in": 0,
         "out": 0,
@@ -272,7 +272,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 428.1027299999996,
+      "ms": 424.37036400000034,
       "usage": {
         "in": 0,
         "out": 0,
@@ -289,7 +289,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 419.4079359999996,
+      "ms": 412.7404610000003,
       "usage": {
         "in": 0,
         "out": 0,
@@ -306,7 +306,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 394.2213190000002,
+      "ms": 383.22266500000023,
       "usage": {
         "in": 0,
         "out": 0,
@@ -323,7 +323,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 1,
-      "ms": 108.92085599999973,
+      "ms": 112.62981800000034,
       "usage": {
         "in": 0,
         "out": 0,
@@ -340,7 +340,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 427.5229220000001,
+      "ms": 423.6634729999996,
       "usage": {
         "in": 0,
         "out": 0,
@@ -357,7 +357,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 3,
-      "ms": 321.56091300000026,
+      "ms": 320.8424839999998,
       "usage": {
         "in": 0,
         "out": 0,
@@ -374,7 +374,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 420.4045980000001,
+      "ms": 412.3624239999999,
       "usage": {
         "in": 0,
         "out": 0,
@@ -391,7 +391,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 614.4787360000009,
+      "ms": 597.9218199999996,
       "usage": {
         "in": 0,
         "out": 0,
@@ -408,7 +408,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 415.0855680000004,
+      "ms": 412.14589700000033,
       "usage": {
         "in": 0,
         "out": 0,
@@ -425,7 +425,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 388.22572000000036,
+      "ms": 381.5122970000011,
       "usage": {
         "in": 0,
         "out": 0,
@@ -442,7 +442,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 1,
-      "ms": 110.09688099999948,
+      "ms": 111.20150100000137,
       "usage": {
         "in": 0,
         "out": 0,
@@ -459,7 +459,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 303.11317000000054,
+      "ms": 295.55163600000014,
       "usage": {
         "in": 0,
         "out": 0,
@@ -476,7 +476,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 407.43778399999974,
+      "ms": 409.0453440000001,
       "usage": {
         "in": 0,
         "out": 0,
@@ -493,7 +493,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 425.3995279999999,
+      "ms": 422.95511199999964,
       "usage": {
         "in": 0,
         "out": 0,
@@ -510,7 +510,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 396.8389169999991,
+      "ms": 396.14074400000027,
       "usage": {
         "in": 0,
         "out": 0,
@@ -527,7 +527,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 412.20775499999945,
+      "ms": 412.51148000000285,
       "usage": {
         "in": 0,
         "out": 0,
@@ -544,7 +544,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 373.91362500000105,
+      "ms": 369.9576390000002,
       "usage": {
         "in": 0,
         "out": 0,
@@ -561,7 +561,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 1,
-      "ms": 106.80973799999992,
+      "ms": 110.13410300000032,
       "usage": {
         "in": 0,
         "out": 0,
@@ -578,7 +578,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 408.9361090000002,
+      "ms": 411.4963689999986,
       "usage": {
         "in": 0,
         "out": 0,
@@ -595,7 +595,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 432.38766600000054,
+      "ms": 414.8326959999995,
       "usage": {
         "in": 0,
         "out": 0,
@@ -612,7 +612,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 414.18835500000023,
+      "ms": 408.5565890000016,
       "usage": {
         "in": 0,
         "out": 0,
@@ -629,7 +629,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 427.4721299999983,
+      "ms": 428.80667500000163,
       "usage": {
         "in": 0,
         "out": 0,
@@ -646,7 +646,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 4,
-      "ms": 415.12954999999965,
+      "ms": 409.46580299999914,
       "usage": {
         "in": 0,
         "out": 0,
@@ -663,7 +663,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 387.28240600000026,
+      "ms": 385.4091590000007,
       "usage": {
         "in": 0,
         "out": 0,
@@ -680,7 +680,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 1,
-      "ms": 109.37373099999968,
+      "ms": 107.31583599999976,
       "usage": {
         "in": 0,
         "out": 0,
@@ -697,7 +697,7 @@
       "violations": [],
       "failures": [],
       "toolCalls": 2,
-      "ms": 393.82266400000117,
+      "ms": 402.8219279999994,
       "usage": {
         "in": 0,
         "out": 0,
@@ -711,37 +711,37 @@
     {
       "name": "multi-turn edit: order -> make it two -> swap for less spicy -> confirm -> track",
       "ok": true,
-      "ms": 1091.2748280000014
+      "ms": 1074.7985639999988
     },
     {
       "name": "ambiguity: 'make it two' with an empty cart asks one question",
       "ok": true,
-      "ms": 109.00906700000087
+      "ms": 106.53729199999907
     },
     {
       "name": "clarification is used: 'something nice' -> 'biryani under 300' builds an order",
       "ok": true,
-      "ms": 394.0515929999965
+      "ms": 395.49187600000005
     },
     {
       "name": "a plain 'no' places nothing, then cancel works inside the window",
       "ok": true,
-      "ms": 859.6462790000005
+      "ms": 856.1729169999926
     },
     {
       "name": "high-value order (> ₹2,000) needs two separate yes answers",
       "ok": true,
-      "ms": 601.8077279999998
+      "ms": 598.1048209999972
     },
     {
       "name": "Hinglish confirmation: 'haan kar do' places the order",
       "ok": true,
-      "ms": 421.6916590000001
+      "ms": 424.58762900000147
     },
     {
       "name": "mid-conversation allergy is persisted and enforced by the server",
       "ok": true,
-      "ms": 424.10505799999737
+      "ms": 426.01385799999844
     }
   ]
 }

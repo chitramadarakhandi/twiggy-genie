@@ -49,7 +49,7 @@ $("#logout").onclick = async () => { try { await api("/auth/logout", { method: "
 async function startSession(t) {
   token = t; try { localStorage.setItem("twiggy_token", t); } catch {}
   try { const r = await api("/me"); me = r.user; } catch { token = null; return show("auth"); }
-  show("app"); renderWho(); renderProfile(); renderMcp();
+  show("app"); renderWho(); renderProfile(); renderMcp(); renderGroup();
   const [, st] = await Promise.all([loadHistory(), api("/status").catch(() => ({}))]);
   $("#modePill").textContent = st.agent_mode === "llm" ? `LLM · ${st.model}` : "Rules planner (no LLM key)";
   $("#modePill").title = st.agent_mode === "llm" ? "Genie uses an LLM with tool calling; guardrails still run in code." : "No LLM key configured: a deterministic planner drives the same MCP tools.";
@@ -213,6 +213,24 @@ function renderProfile() {
       const r = await api("/me", { method: "PUT", body: { ...f, budget: Number(f.budget), allergens: f.allergens.split(",").map((s) => s.trim()).filter(Boolean), ...(coords ?? {}) } });
       me = r.user; renderWho(); $("#pfMsg").textContent = "Saved. Guardrails now use these settings."; refreshCart();
     } catch (err) { $("#pfMsg").textContent = err.message; }
+  };
+}
+
+// ------------------------------------------------------------------ group orders (bonus)
+let groupCode = null;
+function renderGroup() {
+  $("#tab-group").innerHTML = `<p class="note" style="margin-top:0">Start a shared link: friends add their own dishes (checked against their diet/allergens and yours). Then you check out and confirm as usual.</p>
+    <label style="font-size:13px;font-weight:600">Restaurant id (e.g. from a Genie reply or search)<input id="grRest" placeholder="R001"></label>
+    <button class="btn primary wide" id="grStart" type="button">Create group link</button><div id="grOut" class="note"></div>`;
+  $("#grStart").onclick = async () => {
+    try {
+      const g = await api("/groups", { body: { restaurant_id: $("#grRest").value.trim() } }); groupCode = g.code;
+      const link = location.origin + g.share_path;
+      $("#grOut").innerHTML = `Share: <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><div id="grSum"></div><button class="btn sm" id="grPull" type="button" style="margin-top:8px">Add everyone's items to my cart</button>`;
+      const poll = async () => { try { const s = await api("/groups/" + groupCode); $("#grSum").innerHTML = s.items.length ? s.items.map((i) => `${esc(i.member)}: ${i.quantity} × ${esc(i.name)}`).join("<br>") + `<br><b>₹${s.total}</b>` : "Waiting for friends…"; } catch {} };
+      poll(); const t = setInterval(() => (groupCode ? poll() : clearInterval(t)), 6000);
+      $("#grPull").onclick = async () => { try { const r = await api(`/groups/${groupCode}/checkout`, { method: "POST" }); groupCode = null; renderCart(r.cart); selectTab("cart"); addMsg("sys", "Group items are in your cart. Say “yes” after the preview, or ask for a preview."); send("show my cart"); } catch (e) { $("#grOut").textContent = e.message; } };
+    } catch (e) { $("#grOut").textContent = e.message; }
   };
 }
 

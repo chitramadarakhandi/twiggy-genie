@@ -5,6 +5,7 @@ import { addToCart, clearCart, viewCart } from "../domain/cart.js";
 import { getMenu, searchRestaurants } from "../domain/catalog.js";
 import { ToolError } from "../domain/errors.js";
 import { advanceOrder, cancelOrder, listOrders, orderEvents, placeOrder, previewOrder, trackOrder, usualOrders } from "../domain/orders.js";
+import { addGroupItem, checkoutGroup, createGroup, groupMenu, groupSummary } from "../domain/groups.js";
 import { h, rateLimit, requireAuth } from "./http.js";
 
 const num = (v: unknown) => (v === undefined || v === "" ? undefined : Number(v));
@@ -73,6 +74,13 @@ export function apiRouter(): Router {
     orderEvents.on("update", onUpdate);
     req.on("close", () => { clearInterval(ping); orderEvents.off("update", onUpdate); });
   });
+
+  // ---- group orders (bonus): guests use the public endpoints, only the host can check out
+  r.post("/groups", requireAuth, h((req) => createGroup(req.user, req.body?.restaurant_id)));
+  r.get("/groups/:code/menu", rateLimit("groupread", 120), h((req) => groupMenu(req.params.code, req.query.diet, String(req.query.allergens ?? "").split(","))));
+  r.get("/groups/:code", rateLimit("groupread", 120), h((req) => groupSummary(req.params.code)));
+  r.post("/groups/:code/items", rateLimit("groupadd", 60), h((req) => addGroupItem(req.params.code, req.body ?? {})));
+  r.post("/groups/:code/checkout", requireAuth, h((req) => checkoutGroup(req.user, req.params.code)));
 
   if (config.enableDevEndpoints) {
     r.post("/dev/orders/:id/advance", requireAuth, h((req) => { advanceOrder(req.params.id); return trackOrder(req.user, { order_id: req.params.id }); }));

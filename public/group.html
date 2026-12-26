@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy group order</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="auth"><div class="auth-card" style="width:min(560px,100%)">
+<div class="brand"><span class="logo">T</span><span>Twiggy <b>group order</b></span></div>
+<p class="tag" id="hdr">Loading…</p>
+<form id="who"><div class="row2"><label>Your name<input name="name" required maxlength="30" placeholder="Ravi"></label>
+<label>Diet<select name="diet"><option value="nonveg">Non-veg</option><option value="eggetarian">Eggetarian</option><option value="veg">Vegetarian</option><option value="jain">Jain</option></select></label></div>
+<label>Allergens <small>(comma separated)</small><input name="allergens" placeholder="peanut, dairy"></label>
+<button class="btn ghost wide" type="submit">Show me the menu</button></form>
+<div id="menu"></div><div id="err" class="err" role="alert"></div>
+<h4>So far</h4><div id="sum" class="note">Nothing yet.</div></div></div>
+<script type="module" src="group.js"></script></body></html>

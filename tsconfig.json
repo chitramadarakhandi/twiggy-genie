@@ -10,7 +10,19 @@
     "outDir": "dist",
     "rootDir": ".",
     "resolveJsonModule": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "noEmit": true
   },
-  "include": ["src/**/*.ts", "evals/**/*.ts", "tests/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "evals/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts"
+  ]
 }

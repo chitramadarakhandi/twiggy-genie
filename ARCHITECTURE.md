@@ -76,4 +76,5 @@ ETA = dish `prep_minutes` (max over the cart) + travel, where travel = 3 min han
 - **Fail-closed allergens** can hide dishes the dataset tags as safe if the *name* implies an allergen. The dataset audit test shows this currently changes nothing; it is a safety net for future data.
 - **Rules planner** is intentionally narrow (one dish per request; extras via "add …"). It exists for zero-cost fallback and reproducible evals; the LLM covers open-ended phrasing.
 - **In-memory rate limiter** is per process. Next: Redis and per-token quotas.
-- **Not built**: group orders, payments, real geocoding.
+- **Group orders**: friends are guests, so each item is validated against the stricter of the friend's and the host's profile; checkout reuses `addToCart`, so every normal guardrail and the preview/confirmation flow still apply. A friend can never place an order.
+- **Not built**: payments, real geocoding.

@@ -19,7 +19,7 @@ India AI Open · Round 2 · AI Engineer (Build)
 npm install
 cp .env.example .env        # optional: add LLM_API_KEY for the LLM brain
 npm start                   # http://localhost:3000   (Node 22.13+)
-npm test                    # 39 tests: guardrails over a real MCP client, agent gates, dataset audit
+npm test                    # 40 tests: guardrails over a real MCP client, agent gates, dataset audit
 npm run eval                # 40 intents + 7 multi-turn scripts, end to end
 ```
 Load `.env` with your shell (`set -a; source .env; set +a`) or your host's env settings.
@@ -59,7 +59,7 @@ Needs a long-running Node process (SSE, simulator), so use a container host rath
 | G3 live tracking pushed into chat | Done (SSE) |
 | Bonus: voice in/out | Done in the browser (Web Speech API, Chrome best). Hinglish: yes/no, quantities and common phrases in the planner; the LLM handles the rest |
 | Bonus: time-of-day + weather suggestions | Done (Open-Meteo, no key; silently skipped if unreachable) |
-| Bonus: group orders | **Not built** |
+| Bonus: group orders | Done: host creates a share link (web app → Group tab), friends add dishes without an account (checked against their diet/allergens **and** the host's), host pulls everything into the cart and confirms as usual. Endpoints under `/api/groups` |
 | LLM mode run against a real provider | **Not run in the build environment** (no key/network). Code path is written; run `npm run eval -- --mode llm` with your key and record the numbers |
 
 ## Evals (M6)
