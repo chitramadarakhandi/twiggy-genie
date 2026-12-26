@@ -220,11 +220,15 @@ function renderProfile() {
 let groupCode = null;
 function renderGroup() {
   $("#tab-group").innerHTML = `<p class="note" style="margin-top:0">Start a shared link: friends add their own dishes (checked against their diet/allergens and yours). Then you check out and confirm as usual.</p>
-    <label style="font-size:13px;font-weight:600">Restaurant id (e.g. from a Genie reply or search)<input id="grRest" placeholder="R001"></label>
+    <label style="font-size:13px;font-weight:600">Pick a restaurant<select id="grRest"><option value="">Loading restaurants…</option></select></label>
     <button class="btn primary wide" id="grStart" type="button">Create group link</button><div id="grOut" class="note"></div>`;
+  api("/restaurants?limit=25&sort_by=rating").then((r) => {
+    $("#grRest").innerHTML = r.restaurants.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.cuisine)} · ★${x.rating}</option>`).join("") || `<option value="">No open restaurants</option>`;
+  }).catch(() => { $("#grRest").innerHTML = `<option value="">Could not load restaurants</option>`; });
   $("#grStart").onclick = async () => {
     try {
-      const g = await api("/groups", { body: { restaurant_id: $("#grRest").value.trim() } }); groupCode = g.code;
+      if (!$("#grRest").value) return ($("#grOut").textContent = "Pick a restaurant first.");
+      const g = await api("/groups", { body: { restaurant_id: $("#grRest").value } }); groupCode = g.code;
       const link = location.origin + g.share_path;
       $("#grOut").innerHTML = `Share: <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><div id="grSum"></div><button class="btn sm" id="grPull" type="button" style="margin-top:8px">Add everyone's items to my cart</button>`;
       const poll = async () => { try { const s = await api("/groups/" + groupCode); $("#grSum").innerHTML = s.items.length ? s.items.map((i) => `${esc(i.member)}: ${i.quantity} × ${esc(i.name)}`).join("<br>") + `<br><b>₹${s.total}</b>` : "Waiting for friends…"; } catch {} };
